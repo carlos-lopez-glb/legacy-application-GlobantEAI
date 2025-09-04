@@ -1,12 +1,13 @@
 package org.example;
 
 import org.springframework.stereotype.Service;
-import org.hibernate.validator.constraints.Email;
-import org.hibernate.validator.constraints.NotEmpty;
-import javax.validation.Validation;
-import javax.validation.Validator;
-import javax.validation.ValidatorFactory;
-import javax.validation.ConstraintViolation;
+import jakarta.validation.constraints.Email;
+import jakarta.validation.constraints.NotEmpty;
+import jakarta.validation.constraints.Size;
+import jakarta.validation.Validation;
+import jakarta.validation.Validator;
+import jakarta.validation.ValidatorFactory;
+import jakarta.validation.ConstraintViolation;
 import java.util.Set;
 
 @Service
@@ -21,6 +22,7 @@ public class LegacyValidationService {
     // Legacy DTO using deprecated Hibernate Validator annotations
     public static class LegacyUserDTO {
         @NotEmpty
+        @Size(max = 64, message = "Name must be less than 65 characters")
         private String name;
 
         @Email
@@ -49,4 +51,3 @@ public class LegacyValidationService {
         }
     }
 }
-
